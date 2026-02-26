@@ -1,0 +1,14 @@
+[Unit]
+Description=Metaratings editor Telegram bot (exclusives)
+After=network.target
+
+[Service]
+Type=simple
+User=user
+WorkingDirectory=/Users/user/Desktop/Shared_workaspace/shared-docs/scripts/metaratings-news
+ExecStart=/usr/bin/python3 bot_telegram.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
