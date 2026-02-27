@@ -15,17 +15,13 @@
 
 ## Шаг 2. Залить только нужные файлы в репо
 
-В терминале (один раз). Важно: код бота сейчас лежит внутри большого репозитория `internal/media/ai-first`, поэтому самый простой путь — сделать отдельный GitHub-репозиторий только под папку бота через `git subtree`.
+В терминале (один раз):
 
 ```bash
-cd /Users/user/Desktop/Shared_workaspace/internal/media/ai-first
-
-# 1) Убедись, что в папке бота всё закоммичено в текущий репозиторий.
-git status
-
-# 2) Запушь только подпапку бота в отдельный GitHub-репозиторий.
-#    Root Directory в Railway тогда можно оставить пустым.
-git subtree push --prefix projects/metaratings-news-bot https://github.com/ТВОЙ_ЛОГИН/metaratings-bot.git main
+cd /path/to/telegram_bot_news
+git add .
+git commit -m "Updated bot"
+git push origin main
 ```
 
 Подставь свой URL репо вместо `https://github.com/ТВОЙ_ЛОГИН/metaratings-bot.git`.
@@ -64,15 +60,10 @@ Railway сам сделает первый деплой.
 Когда меняешь код в папке `projects/metaratings-news-bot`:
 
 ```bash
-cd /Users/user/Desktop/Shared_workaspace/internal/media/ai-first
-git add projects/metaratings-news-bot/
+cd /path/to/telegram_bot_news
+git add .
 git commit -m "Updated bot"
-
-# Если ветка main защищена, пушь в свою ветку и делай Merge Request.
-git push -u origin HEAD
-
-# Затем, чтобы обновить отдельный GitHub-репозиторий:
-git subtree push --prefix projects/metaratings-news-bot https://github.com/ТВОЙ_ЛОГИН/metaratings-bot.git main
+git push
 ```
 
 Railway сам задеплоит новый коммит. Если репо изначально создан из этой папки и `remote` уже настроен — достаточно `git push` из неё.

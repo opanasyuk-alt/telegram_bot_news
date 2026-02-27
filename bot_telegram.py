@@ -17,6 +17,7 @@ import urllib.parse
 import urllib.request
 import urllib.error
 from datetime import datetime
+from typing import Optional, Union
 from zoneinfo import ZoneInfo
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -52,7 +53,7 @@ def load_env():
 
 
 class TelegramApiError(RuntimeError):
-    def __init__(self, message: str, response: dict | None = None, http_status: int | None = None):
+    def __init__(self, message: str, response: Optional[dict] = None, http_status: Optional[int] = None):
         super().__init__(message)
         self.response = response
         self.http_status = http_status
@@ -71,7 +72,7 @@ def api(token: str, method: str, data: dict, *, timeout: int = 30, retries: int 
     body = urllib.parse.urlencode(data).encode("utf-8")
     req = urllib.request.Request(url, data=body, method="POST")
     req.add_header("Content-Type", "application/x-www-form-urlencoded")
-    last_err: Exception | None = None
+    last_err: Optional[Exception] = None
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -120,10 +121,10 @@ def api(token: str, method: str, data: dict, *, timeout: int = 30, retries: int 
 
 def send_message(
     token: str,
-    chat_id: int | str,
+    chat_id: Union[int, str],
     text: str,
     parse_mode: str = "HTML",
-    reply_markup: dict | None = None,
+    reply_markup: Optional[dict] = None,
 ) -> None:
     parts = []
     current = ""
@@ -155,8 +156,8 @@ def _escape_html(s: str) -> str:
 
 def build_exclusives_message(
     items: list[dict],
-    base_url: str | None = None,
-    source_label: str | None = None,
+    base_url: Optional[str] = None,
+    source_label: Optional[str] = None,
 ) -> str:
     base = base_url or fetch_news.BASE_URL
     header = "<b>Эксклюзивы Metaratings</b>"
@@ -173,8 +174,8 @@ def build_exclusives_message(
 
 def build_single_exclusive_message(
     item: dict,
-    base_url: str | None = None,
-    source_label: str | None = None,
+    base_url: Optional[str] = None,
+    source_label: Optional[str] = None,
 ) -> str:
     base = base_url or fetch_news.BASE_URL
     title = _escape_html((item.get("name") or "").strip())

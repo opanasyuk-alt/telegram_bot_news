@@ -2,32 +2,31 @@
 
 Без своего сервера, без SSH.
 
-**Папка бота в репозитории:** `internal/media/ai-first/projects/metaratings-news-bot` (репо — `internal/media/ai-first`).
+Этот репозиторий можно деплоить на Railway двумя способами:
+
+- **Из GitHub-репозитория.** Railway подключается к репо и автоматически деплоит каждый `git push`.
+- **Через Railway CLI.** Деплой напрямую с локальной папки без подключения репозитория.
 
 ---
 
-## Коммит изменений и выкат
+## Вариант 1: деплой из GitHub (рекомендуется)
 
-1. **Закоммитить и отправить в удалённый репозиторий** (из корня репо с ботом):
+1. **Закоммить изменения и запушь в GitHub** (из корня репо):
    ```bash
-   cd internal/media/ai-first
+   cd /path/to/telegram_bot_news
    git status
-   git add projects/metaratings-news-bot/
-   git commit -m "Updated bot: RU/MMA/Cyber menu, sources config, per-source subscriptions"
-   git push -u origin HEAD
+   git add .
+   git commit -m "Updated bot"
+   git push origin main
    ```
-   Если `main` защищена (protected branch), GitLab отклонит `git push origin main`. В таком случае пушь в свою ветку (команда выше) и создай Merge Request в `main`.
 
-2. **Если Railway подключён к GitHub/GitLab:**
-   - Обычно деплой запускается автоматически после `git push`.
-   - В настройках сервиса Railway проверь **Root Directory**: должен указывать на папку с ботом, например `projects/metaratings-news-bot` (относительно корня репо).
-   - Логи: дашборд Railway → Deployments → View Logs.
-
-3. **Если деплой через Railway CLI** (без привязки репо) — см. вариант А ниже: после изменений снова выполни `railway up` из папки бота.
+2. **Railway сам задеплоит новый коммит.**
+   - В Railway: сервис → **Deployments** → смотри статус и **View logs**.
+   - В Railway: сервис → **Variables** → добавь `TELEGRAM_BOT_TOKEN` (токен в репозиторий не клади).
 
 ---
 
-## Вариант А: без GitHub (деплой с компьютера через CLI)
+## Вариант 2: деплой через Railway CLI (без подключения репозитория)
 
 Если подключать репозиторий к Railway нельзя (корпоративные ограничения, нет прав на репо и т.п.), можно выложить бота **напрямую с твоего компьютера** — Railway не получит доступ к GitHub.
 
@@ -43,7 +42,7 @@
 
 3. **Залогинься и привяжи проект**
    ```bash
-   cd internal/media/ai-first/projects/metaratings-news-bot
+   cd /path/to/telegram_bot_news
    railway login
    railway link
    ```
@@ -60,8 +59,8 @@
    railway up
    ```
    Railway соберёт проект из файлов в папке бота и запустит `python3 bot_telegram.py`. Репозиторий не нужен.
-
-Дальше логи и перезапуск — в дашборде Railway. При изменениях в коде снова запускай `railway up` из папки `projects/metaratings-news-bot`.
+   
+Дальше логи и перезапуск — в дашборде Railway. При изменениях в коде снова запускай `railway up` из корня репозитория.
 
 ---
 
@@ -79,8 +78,7 @@
 
 **Если из GitHub:**  
 - Подключи репозиторий, выбери репо с этим кодом.  
-- В настройках деплоя укажи **Root Directory**: `projects/metaratings-news-bot` (относительно корня репо `internal/media/ai-first`).  
-- Или подключи отдельный репо, в котором корень — папка бота — тогда Root Directory не нужен.
+- **Root Directory** оставь пустым (в репо уже только бот).  
 
 **Если Empty Project:**  
 - В проекте нажми **Add Service** → **Empty Service**.  
@@ -107,4 +105,4 @@
 
 **Важно:** на бесплатном плане Railway даёт ограниченное количество часов в месяц. Если лимит кончится, сервис остановится до следующего месяца или можно привязать карту (есть бесплатный ежемесячный кредит). Для одного бота обычно хватает.
 
-Если папка с ботом в большом репозитории, в **Settings** сервиса укажи **Root Directory**: `projects/metaratings-news-bot`, чтобы Railway собирал и запускал только эту папку.
+Если в сервисе Railway указан **Root Directory**, убедись, что он соответствует структуре репозитория.

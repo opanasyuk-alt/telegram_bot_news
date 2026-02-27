@@ -17,7 +17,7 @@ railway --version
 
 ```bash
 rm ~/.railway/config.json
-cd /Users/user/Desktop/Shared_workaspace/internal/media/ai-first/projects/metaratings-news-bot
+cd /path/to/telegram_bot_news
 railway link
 railway up
 ```
@@ -35,7 +35,7 @@ railway up
 3. Если есть кнопка **Deploy** / **Apply** / **Redeploy** — нажми её (один раз запустить деплой из дашборда).
 4. Либо в **Source** проверь: для деплоя с CLI не должен быть подключён GitHub Repo. Если репо подключён — отключи (Disconnect), чтобы источник был «локальный»/CLI.
 
-После этого снова выполни `railway up` из папки `metaratings-news-bot`.
+После этого снова выполни `railway up` из корня репозитория.
 
 ---
 
@@ -44,7 +44,7 @@ railway up
 Если 404 не исчезает, можно задеплоить через GitHub:
 
 1. Создай **отдельный репозиторий** (например, `metaratings-bot`).
-2. Скопируй туда только содержимое папки `metaratings-news-bot` (без лишних файлов).
+2. Скопируй туда только содержимое репозитория (без `.env` и секретов).
 3. В Railway: **Settings** → **Source** → **Connect Repo** → выбери этот репо.
 4. **Root Directory** оставь пустым или `/`.
 5. В **Variables** добавь `TELEGRAM_BOT_TOKEN`.
