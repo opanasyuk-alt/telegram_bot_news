@@ -14,9 +14,9 @@
    git status
    git add projects/metaratings-news-bot/
    git commit -m "Updated bot: RU/MMA/Cyber menu, sources config, per-source subscriptions"
-   git push origin main
+   git push -u origin HEAD
    ```
-   (Ветку `main` замени на свою, если деплой идёт с другой.)
+   Если `main` защищена (protected branch), GitLab отклонит `git push origin main`. В таком случае пушь в свою ветку (команда выше) и создай Merge Request в `main`.
 
 2. **Если Railway подключён к GitHub/GitLab:**
    - Обычно деплой запускается автоматически после `git push`.

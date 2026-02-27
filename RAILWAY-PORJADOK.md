@@ -19,7 +19,7 @@ brew install railway
 В терминале (из папки с ботом):
 
 ```bash
-cd /Users/user/Desktop/Shared_workaspace/shared-docs/scripts/metaratings-news
+cd /Users/user/Desktop/Shared_workaspace/internal/media/ai-first/projects/metaratings-news-bot
 railway login
 ```
 
@@ -49,7 +49,7 @@ railway login --browserless
 В терминале:
 
 ```bash
-cd /Users/user/Desktop/Shared_workaspace/shared-docs/scripts/metaratings-news
+cd /Users/user/Desktop/Shared_workaspace/internal/media/ai-first/projects/metaratings-news-bot
 railway link
 ```
 
@@ -93,7 +93,7 @@ railway up
 Снова из папки с ботом выполни:
 
 ```bash
-cd /Users/user/Desktop/Shared_workaspace/shared-docs/scripts/metaratings-news
+cd /Users/user/Desktop/Shared_workaspace/internal/media/ai-first/projects/metaratings-news-bot
 railway up
 ```
 

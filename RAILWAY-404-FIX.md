@@ -17,12 +17,12 @@ railway --version
 
 ```bash
 rm ~/.railway/config.json
-cd /Users/user/Desktop/Shared_workaspace/shared-docs/scripts/metaratings-news
-railway link -p 7d5467c8-3d00-484c-89cd-acd95c1e73da -s d874c93d-f4d6-42e9-88a1-11af1b7e498f
+cd /Users/user/Desktop/Shared_workaspace/internal/media/ai-first/projects/metaratings-news-bot
+railway link
 railway up
 ```
 
-При запросе выбери workspace, project, environment и сервис (mellow-gratitude).
+При запросе выбери workspace, project, environment и сервис.
 
 ---
 
@@ -30,13 +30,12 @@ railway up
 
 Иногда 404 бывает у только что созданного Empty Service, который ещё не был ни разу задеплоен.
 
-1. Открой сервис в Railway:  
-   https://railway.com/project/7d5467c8-3d00-484c-89cd-acd95c1e73da/service/d874c93d-f4d6-42e9-88a1-11af1b7e498f
+1. Открой сервис в Railway в браузере.
 2. Зайди в **Settings**.
 3. Если есть кнопка **Deploy** / **Apply** / **Redeploy** — нажми её (один раз запустить деплой из дашборда).
 4. Либо в **Source** проверь: для деплоя с CLI не должен быть подключён GitHub Repo. Если репо подключён — отключи (Disconnect), чтобы источник был «локальный»/CLI.
 
-После этого снова выполни `railway up` из папки `metaratings-news`.
+После этого снова выполни `railway up` из папки `metaratings-news-bot`.
 
 ---
 
@@ -45,7 +44,7 @@ railway up
 Если 404 не исчезает, можно задеплоить через GitHub:
 
 1. Создай **отдельный репозиторий** (например, `metaratings-bot`).
-2. Скопируй туда только содержимое папки `metaratings-news` (без лишних файлов).
+2. Скопируй туда только содержимое папки `metaratings-news-bot` (без лишних файлов).
 3. В Railway: **Settings** → **Source** → **Connect Repo** → выбери этот репо.
 4. **Root Directory** оставь пустым или `/`.
 5. В **Variables** добавь `TELEGRAM_BOT_TOKEN`.

@@ -14,8 +14,13 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
+if [[ -z "${TELEGRAM_BOT_TOKEN:-}" ]] && [[ -f ".env" ]]; then
+  # shellcheck disable=SC1091
+  source ".env" 2>/dev/null || true
+fi
+
 if [[ -z "${TELEGRAM_BOT_TOKEN:-}" ]]; then
-  echo "Error: set TELEGRAM_BOT_TOKEN env var first." >&2
+  echo "Error: set TELEGRAM_BOT_TOKEN in env or .env first." >&2
   exit 1
 fi
 

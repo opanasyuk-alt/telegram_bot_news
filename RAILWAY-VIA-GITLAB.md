@@ -13,21 +13,9 @@ Railway **не умеет** подключать репо GitLab (только G
 1. GitLab → **New project** → **Create blank project** (например, `metaratings-bot`).
 2. Не добавляй README. Скопируй URL репо (HTTPS или SSH).
 
-### 2. Залить код в GitLab
+### 2. Подготовить репозиторий в GitLab
 
-В терминале из папки с ботом:
-
-```bash
-cd /Users/user/Desktop/Shared_workaspace/shared-docs/scripts/metaratings-news
-git init
-git remote add origin https://gitlab.com/ТВОЙ_ЛОГИН_ИЛИ_ГРУППА/metaratings-bot.git
-git add .
-git commit -m "Initial: Telegram bot exclusives"
-git branch -M main
-git push -u origin main
-```
-
-Подставь свой URL репо GitLab.
+Если код бота уже лежит в GitLab (как сейчас, в `internal/media/ai-first`), этот шаг пропусти.
 
 ### 3. Зеркало в GitHub (push mirror)
 
@@ -43,10 +31,12 @@ git push -u origin main
 
 1. Railway → сервис **mellow-gratitude** → **Settings** → **Source** → **Connect Repo**.
 2. Выбери **GitHub** и репозиторий **metaratings-bot** (тот, в который зеркалится GitLab).
-3. **Root Directory** оставь пустым.
+3. **Root Directory** укажи: `projects/metaratings-news-bot`.
 4. В **Variables** добавь **TELEGRAM_BOT_TOKEN**.
 
 Дальше при каждом `git push` в GitLab зеркало обновится в GitHub, и Railway задеплоит новый коммит.
+
+Важно: если `main` защищена (protected branch) и сервер отклоняет `push` в `main`, пушь изменения в отдельную ветку и делай Merge Request в `main` — после мержа зеркало обновится и Railway подхватит деплой.
 
 ---
 

@@ -15,20 +15,17 @@
 
 ## Шаг 2. Залить только нужные файлы в репо
 
-В терминале (один раз):
+В терминале (один раз). Важно: код бота сейчас лежит внутри большого репозитория `internal/media/ai-first`, поэтому самый простой путь — сделать отдельный GitHub-репозиторий только под папку бота через `git subtree`.
 
 ```bash
-cd /Users/user/Desktop/Shared_workaspace/shared-docs/scripts/metaratings-news
+cd /Users/user/Desktop/Shared_workaspace/internal/media/ai-first
 
-# Инициализировать git только в этой папке и залить в новый репо
-git init
-git remote add origin https://github.com/ТВОЙ_ЛОГИН/metaratings-bot.git
+# 1) Убедись, что в папке бота всё закоммичено в текущий репозиторий.
+git status
 
-# .env и notify_state.json уже в .gitignore — в репо не попадут
-git add .
-git commit -m "Initial: Telegram bot exclusives"
-git branch -M main
-git push -u origin main
+# 2) Запушь только подпапку бота в отдельный GitHub-репозиторий.
+#    Root Directory в Railway тогда можно оставить пустым.
+git subtree push --prefix projects/metaratings-news-bot https://github.com/ТВОЙ_ЛОГИН/metaratings-bot.git main
 ```
 
 Подставь свой URL репо вместо `https://github.com/ТВОЙ_ЛОГИН/metaratings-bot.git`.
@@ -64,13 +61,18 @@ Railway сам сделает первый деплой.
 
 ## Дальше: обновления кода
 
-Когда меняешь код в папке `metaratings-news`:
+Когда меняешь код в папке `projects/metaratings-news-bot`:
 
 ```bash
-cd /Users/user/Desktop/Shared_workaspace/shared-docs/scripts/metaratings-news
-git add .
-git commit -m "Update bot"
-git push
+cd /Users/user/Desktop/Shared_workaspace/internal/media/ai-first
+git add projects/metaratings-news-bot/
+git commit -m "Updated bot"
+
+# Если ветка main защищена, пушь в свою ветку и делай Merge Request.
+git push -u origin HEAD
+
+# Затем, чтобы обновить отдельный GitHub-репозиторий:
+git subtree push --prefix projects/metaratings-news-bot https://github.com/ТВОЙ_ЛОГИН/metaratings-bot.git main
 ```
 
 Railway сам задеплоит новый коммит. Если репо изначально создан из этой папки и `remote` уже настроен — достаточно `git push` из неё.
