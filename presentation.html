@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бот эксклюзивов Metaratings</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #fafafa;
+    }
+    .logo {
+      position: fixed;
+      top: 1.25rem;
+      left: 1.5rem;
+      z-index: 20;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #111;
+      text-decoration: none;
+    }
+    .logo:hover { color: #333; }
+    .slide {
+      min-height: 100vh;
+      padding: 3rem 2rem 4rem;
+      max-width: 52rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .slide h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 1.5rem;
+      color: #111;
+      letter-spacing: -0.02em;
+    }
+    .slide p { margin: 0.6rem 0; }
+    .slide strong { font-weight: 600; color: #111; }
+    .slide a { color: #2563eb; text-decoration: none; }
+    .slide a:hover { text-decoration: underline; }
+    .slide code, .slide .mono {
+      font-family: ui-monospace, monospace;
+      font-size: 0.9em;
+      background: #eee;
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+    }
+    .slide-img {
+      max-width: 100%;
+      width: 100%;
+      max-height: 55vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      margin: 1rem 0;
+    }
+    .slide-with-img { align-items: flex-start; justify-content: flex-start; padding-top: 4rem; }
+    .slide-with-img .slide-content { flex: 0 0 auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    th { font-weight: 600; color: #333; }
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+    .timeline li {
+      padding: 0.35rem 0;
+      padding-left: 1.25rem;
+      position: relative;
+      border-left: 2px solid #e5e5e5;
+      margin-left: 0.35rem;
+    }
+    .timeline li:not(:last-child) { margin-bottom: 0.1rem; }
+    .timeline li::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 0.65rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #111;
+    }
+    .timeline .time { font-weight: 600; color: #333; margin-right: 0.5rem; }
+    .timeline .total { margin-top: 1rem; font-weight: 600; color: #111; }
+    .nav {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.5rem;
+      z-index: 10;
+      background: rgba(255,255,255,0.9);
+      padding: 0.5rem 0.75rem;
+      border-radius: 999px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .nav a {
+      color: #666;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    .nav a:hover { background: #eee; color: #111; }
+    .nav a.active { background: #111; color: #fff; }
+    .nav-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #999;
+      text-decoration: none;
+      border-radius: 50%;
+      transition: background .15s, color .15s;
+    }
+    .nav-arrow:hover { background: #eee; color: #111; }
+    .nav-prev { left: 1rem; }
+    .nav-next { right: 1rem; }
+  </style>
+</head>
+<body>
+  <a href="https://metaratings.ru" class="logo" aria-label="Metaratings">Metaratings</a>
+
+  <section class="slide slide-with-img" id="s1">
+    <div class="slide-content">
+      <h2>1. Что делали и зачем</h2>
+      <p><strong>Исходный посыл:</strong> скрипт по GraphQL забирает последние X новостей с страницы эксклюзивов — только заголовок и ссылка, без JSON, формат под копипаст.</p>
+      <img src="presentation-assets/slide1-posyl.png" alt="Переписка: запрос на скрипт GraphQL" class="slide-img">
+      <p><strong>Сделано:</strong> по запросу (5/10 или за день) • подписка на новое (проверка раз в 5 мин) • ежедневная рассылка в 21:30 МСК. <strong>Зачем:</strong> быстрый доступ к эксклюзивам, не пропустить материал.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="s2">
+    <h2>2. GraphQL и как делается бот</h2>
+    <p><strong>GraphQL</strong> — один запрос к сайту («Дай последние N эксклюзивов») → готовый список (заголовок, ссылка, дата). Не парсим HTML, формат стабильный. Адрес: <code>metaratings.ru/graphql</code>.</p>
+    <p><strong>Цепочка:</strong> (1) BotFather: /newbot → токен в .env. (2) /setdescription и /setcommands (тексты в bot-onboarding.md). (3) Код + .env. (4) fetch_news.py → GraphQL. (5) bot_telegram.py — long polling, на команду шлёт новости в чат. (6) Деплой на сервер/Railway; дайджест 21:30 — cron и send_daily_digest.py.</p>
+  </section>
+
+  <section class="slide slide-with-img" id="s3">
+    <div class="slide-content">
+      <h2>3. Как работает бот (принцип)</h2>
+      <img src="presentation-assets/slide3-bot.png" alt="Скриншот: ответ бота в Telegram" class="slide-img">
+      <p><strong>Команды</strong> — /exclusives5 или /day → бот запрашивает сайт → оформляет сообщение → отправляет в чат. <strong>Подписка</strong> — раз в 5 минут проверка «появились ли новые?» → присылает подписчикам. <strong>Ежедневная рассылка</strong> — в 21:30 скрипт собирает эксклюзивы за день и шлёт в чат/канал.</p>
+    </div>
+  </section>
+
+  <section class="slide slide-with-img" id="s4">
+    <div class="slide-content">
+      <h2>4. Основные файлы и деплой</h2>
+      <img src="presentation-assets/slide4-railway.png" alt="Скриншот: деплой в Railway" class="slide-img">
+      <table>
+        <thead><tr><th>Файл</th><th>Назначение</th></tr></thead>
+        <tbody>
+          <tr><td><code>fetch_news.py</code></td><td>Запрос к сайту (GraphQL)</td></tr>
+          <tr><td><code>bot_telegram.py</code></td><td>Бот: команды, подписка</td></tr>
+          <tr><td><code>send_to_telegram.py</code></td><td>Разово отправить N в чат</td></tr>
+          <tr><td><code>send_daily_digest.py</code></td><td>Ежедневная подборка (cron)</td></tr>
+          <tr><td><code>.env</code></td><td>Токен и chat_id</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide" id="s5">
+    <h2>5. Пути развития</h2>
+    <p><strong>Несколько сайтов (RU, MMA, Cybersport, KZ)</strong> — конфиг источников, выбор сайта и подписка по источнику.</p>
+    <p><strong>Отдельный бот под регион</strong> — тот же код, один источник в настройках.</p>
+    <p><strong>Рассылка в несколько чатов</strong> — список chat_id, дайджест в каждый.</p>
+    <p><strong>Новые команды и мониторинг</strong> — /yesterday, /status; логи — journalctl / Railway.</p>
+  </section>
+
+  <section class="slide" id="s6">
+    <h2>6. Итого</h2>
+    <p><strong>Бот:</strong> <a href="https://t.me/Metaratings_editor_bot">@Metaratings_editor_bot</a> — эксклюзивы по запросу, подписке и дайджестом. GraphQL + Python, BotFather, сервер/облако.</p>
+    <p><strong>Таймлайн:</strong></p>
+    <ul class="timeline">
+      <li><span class="time">16:01</span> получение идеи</li>
+      <li><span class="time">16:30</span> первый запрос в чат</li>
+      <li><span class="time">16:50</span> собранный бот на устройстве</li>
+      <li><span class="time">17:00 – 20:30</span> перерыв</li>
+      <li><span class="time">20:30 – 21:45</span> деплой</li>
+      <li><span class="time">21:54</span> отдан на тест</li>
+      <li class="total">Суммарно: около 3 часов.</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Экспорт слайдов:</strong> Marp (VS Code) или PowerPoint/Google Slides. Проект: <span class="mono">internal/media/ai-first/projects/metaratings-news-bot/</span></p>
+  </section>
+
+  <a href="#s1" class="nav-arrow nav-prev" id="prev" aria-label="Назад">‹</a>
+  <a href="#s2" class="nav-arrow nav-next" id="next" aria-label="Вперёд">›</a>
+
+  <nav class="nav" aria-label="Слайды">
+    <a href="#s1" class="active">1</a>
+    <a href="#s2">2</a>
+    <a href="#s3">3</a>
+    <a href="#s4">4</a>
+    <a href="#s5">5</a>
+    <a href="#s6">6</a>
+  </nav>
+
+  <script>
+    (function() {
+      var slides = [document.getElementById('s1'), document.getElementById('s2'), document.getElementById('s3'), document.getElementById('s4'), document.getElementById('s5'), document.getElementById('s6')];
+      var links = document.querySelectorAll('.nav a');
+      var prev = document.getElementById('prev');
+      var next = document.getElementById('next');
+
+      function setActive(i) {
+        links.forEach(function(l, j) { l.classList.toggle('active', j === i); });
+        prev.href = i > 0 ? '#' + slides[i - 1].id : '#s1';
+        next.href = i < 5 ? '#' + slides[i + 1].id : '#s6';
+      }
+
+      function onScroll() {
+        var top = window.scrollY + window.innerHeight / 3;
+        for (var i = slides.length - 1; i >= 0; i--) {
+          if (slides[i].offsetTop <= top) { setActive(i); return; }
+        }
+        setActive(0);
+      }
+
+      window.addEventListener('scroll', onScroll);
+      window.addEventListener('hashchange', onScroll);
+      onScroll();
+
+      document.addEventListener('keydown', function(e) {
+        var hash = (window.location.hash || '#s1').slice(1);
+        var i = slides.findIndex(function(s) { return s.id === hash; });
+        if (i < 0) i = 0;
+        if (e.key === 'ArrowLeft' && i > 0) window.location.hash = slides[i - 1].id;
+        if (e.key === 'ArrowRight' && i < 5) window.location.hash = slides[i + 1].id;
+      });
+    })();
+  </script>
+</body>
+</html>

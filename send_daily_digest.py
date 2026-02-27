@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ежедневная рассылка эксклюзивов за календарный день.
+Ежедневная рассылка эксклюзивов за календарный день (только RU-сайт).
 Текст: «Добрый вечер, коллеги! Подборка наших эксклюзивов по итогам дня:» + список (заголовок + ссылка).
 Запуск по cron в 21:30 (Москва): 30 21 * * * .../send_daily_digest.py
 Нужны TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID в .env или окружении.
@@ -47,7 +47,8 @@ def _escape_html(s: str) -> str:
 
 
 def build_message(items: list[dict]) -> list[str]:
-    base = fetch_news.BASE_URL
+    src = fetch_news.get_source("ru")
+    base = (src or {}).get("base_url") or fetch_news.BASE_URL
     chunks = []
     current = GREETING
     for it in items:
@@ -96,7 +97,7 @@ def main():
         sys.exit(1)
     date_str = today_moscow()
     try:
-        items = fetch_news.fetch_news_by_date(date_str)
+        items = fetch_news.fetch_news_by_date(date_str, source_id="ru")
     except Exception as e:
         print(f"Error fetching exclusives: {e}", file=sys.stderr)
         sys.exit(1)

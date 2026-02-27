@@ -57,10 +57,16 @@ def get_items(count: int) -> list[tuple[str, str]]:
 
 def build_message(items: list[tuple[str, str]], header: str = "Эксклюзивы Metaratings") -> list[str]:
     """Build one or more Telegram messages (each under 4096 chars)."""
+    def _escape_html(s: str) -> str:
+        if not s:
+            return ""
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
     chunks = []
     current = f"<b>{header}</b>\n\n"
     for title, url in items:
-        line = f"• {title}\n{url}\n\n"
+        safe_title = _escape_html(title)
+        line = f"• {safe_title}\n{url}\n\n"
         if len(current) + len(line) > MAX_MESSAGE_LENGTH and current.strip():
             chunks.append(current.strip())
             current = line

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Деплой бота на Railway с текущей папки (без GitHub).
-# Запускай из папки metaratings-news. Перед первым запуском: railway login (в терминале).
+# Запускай из папки metaratings-news-bot. Перед первым запуском: railway login (в терминале).
 
 set -e
 cd "$(dirname "$0")"

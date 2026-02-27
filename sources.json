@@ -1,0 +1,23 @@
+{
+  "ru": {
+    "id": "ru",
+    "label": "RU",
+    "base_url": "https://metaratings.ru",
+    "graphql_url": "https://metaratings.ru/graphql",
+    "daily_digest": true
+  },
+  "mma": {
+    "id": "mma",
+    "label": "MMA",
+    "base_url": "https://mma.metaratings.ru",
+    "graphql_url": "https://mma.metaratings.ru/graphql",
+    "daily_digest": false
+  },
+  "cyber": {
+    "id": "cyber",
+    "label": "Киберспорт",
+    "base_url": "https://cybersport.metaratings.ru",
+    "graphql_url": "https://cybersport.metaratings.ru/graphql",
+    "daily_digest": false
+  }
+}
